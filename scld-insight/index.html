@@ -162,7 +162,7 @@ const sent=new Set();
 function cell(v){return v===null?'<td style="color:#B8C4D3">—</td>':`<td><span class="lv l${v}">${LV[v]}</span></td>`}
 function matrix(el,rows,cols){el.innerHTML=`<tr><th>Karyawan</th><th>Unit</th>${cols.map(i=>`<th>${COMP[i]}</th>`).join("")}</tr>`+rows.map(p=>`<tr><td><b>${p.n}</b></td><td>${p.u}</td>${cols.map(i=>cell(p.c[i])).join("")}</tr>`).join("")}
 function rem(el,rows){el.innerHTML=rows.map(r=>{const k=r.d<=30?"bad":r.d<=60?"warn":"ok";const id=r.n+r.s;return`<div class="rem"><div class="d ${k}">${r.d}<small>hari</small></div><div class="who"><b>${r.n}</b><span>${r.s} · ${r.u}</span></div><button class="btn ${sent.has(id)?"done":""}" data-id="${id}">${sent.has(id)?"✓ Terkirim":"Kirim pengingat"}</button></div>`}).join("")||'<p style="color:var(--muted);font-size:13px">Tidak ada sertifikat jatuh tempo.</p>'}
-function vids(el,rows){el.innerHTML=rows.map(v=>`<div class="vid"><div class="thumb" style="background:linear-gradient(${v.g})"><span>${v.m}</span></div><div class="meta"><b>Expert Talk: ${v.t}</b><small>${v.by}</small></div></div>`).join("")}
+function vids(el,rows){el.innerHTML=rows.map(v=>`<div class="vid"><div class="thumb" style="background:linear-gradient(${v.g})"><span>${v.m}</span></div><div class="meta"><b>Expert Talk: ${v.t}</b><small>${v.by}</small></div></div>`).join("")||`<p style="color:var(--muted);font-size:13px">Belum ada Expert Talk${unitSel.value?" untuk unit "+unitSel.value:""}${$("#q").value?" dengan kata kunci tersebut":""}.</p>`}
 function render(){
  const u=unitSel.value, P=PEOPLE.filter(p=>!u||p.u===u), R=REM.filter(r=>!u||r.u===u);
  matrix($("#matrixMini"),P.slice(0,5),[0,1,2]); matrix($("#matrix"),P,[0,1,2,3,4]);
@@ -170,8 +170,9 @@ function render(){
  $("#bars").innerHTML=Object.entries(HOURS).filter(([k])=>!u||k===u).map(([k,v])=>`<div class="bar"><span>${k}</span><div><i style="width:${v/32*100}%"></i></div><b>${v} j</b></div>`).join("");
  const gaps=P.reduce((a,p)=>a+p.c.filter(v=>v===0||v===1).length,0);
  $("#k3").textContent=gaps; $("#k4").textContent=u?R.length:37;
- vids($("#vidMini"),VIDS.slice(0,2));
- const q=($("#q").value||"").toLowerCase(); vids($("#vids"),VIDS.filter(v=>(v.t+v.by).toLowerCase().includes(q)));
+ const V=VIDS.filter(v=>!u||v.by.endsWith("· "+u));
+ vids($("#vidMini"),V.slice(0,2));
+ const q=($("#q").value||"").toLowerCase(); vids($("#vids"),V.filter(v=>(v.t+v.by).toLowerCase().includes(q)));
 }
 const TITLES={ringkasan:"Ringkasan Pembelajaran",kompetensi:"Peta Kompetensi",sertifikasi:"Pengingat Sertifikasi",expert:"Expert Talk"};
 function go(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.id===t));$("#title").textContent=TITLES[t]}
