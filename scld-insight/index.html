@@ -97,10 +97,10 @@ footer{color:var(--muted);font-size:11px;margin-top:18px}
 
   <section class="tab active" id="ringkasan">
     <div class="kpis">
-      <div class="kpi"><span>Tingkat penyelesaian kursus</span><b id="k1">86%</b><em>▲ 6% dari tahun lalu</em></div>
-      <div class="kpi"><span>Rata-rata jam belajar / karyawan</span><b id="k2">24 jam</b><em>▲ 3 jam</em></div>
+      <div class="kpi"><span>Tingkat penyelesaian kursus</span><b id="k1">86%</b><em id="e1">▲ 6% dari tahun lalu</em></div>
+      <div class="kpi"><span>Rata-rata jam belajar / karyawan</span><b id="k2">24 jam</b><em id="e2">▲ 3 jam</em></div>
       <div class="kpi"><span>Gap kompetensi terbuka</span><b id="k3">12</b><em style="color:var(--muted)">perlu pelatihan</em></div>
-      <div class="kpi warn"><span>Sertifikat jatuh tempo ≤ 90 hari</span><b id="k4">37</b><em style="color:#B07A00">perlu perpanjangan</em></div>
+      <div class="kpi warn"><span>Sertifikat jatuh tempo ≤ 90 hari</span><b id="k4">6</b><em style="color:#B07A00">perlu perpanjangan</em></div>
     </div>
     <div class="grid">
       <div class="card"><h2>Peta Kompetensi <a data-go="kompetensi">Lihat semua →</a></h2><div class="scroll"><table id="matrixMini"></table></div></div>
@@ -147,6 +147,7 @@ const REM=[
  {n:"Fajar Nugroho",u:"Laboratorium",s:"Analis Lab Lingkungan",d:63},
  {n:"Eko Saputra",u:"Konsultansi",s:"Auditor ISO 14001",d:81},
  {n:"Andi Pratama",u:"Inspeksi",s:"Pengambilan Contoh Batu Bara",d:88}];
+const KPI={"":{c:86,dc:6,h:24,dh:3},Inspeksi:{c:88,dc:7,h:32,dh:4},Laboratorium:{c:91,dc:5,h:28,dh:3},Sertifikasi:{c:84,dc:4,h:24,dh:2},Konsultansi:{c:79,dc:2,h:18,dh:1},Pendukung:{c:82,dc:-1,h:14,dh:-1}};
 const HOURS={Inspeksi:32,Laboratorium:28,Sertifikasi:24,Konsultansi:18,Pendukung:14};
 const VIDS=[
  {t:"Teknik Sampling Batu Bara di Lapangan",by:"Inspektor Senior · Inspeksi",m:"8:12",g:"135deg,#0B2A5B,#0077C8"},
@@ -169,7 +170,10 @@ function render(){
  rem($("#remMini"),R.slice(0,4)); rem($("#rem"),R);
  $("#bars").innerHTML=Object.entries(HOURS).filter(([k])=>!u||k===u).map(([k,v])=>`<div class="bar"><span>${k}</span><div><i style="width:${v/32*100}%"></i></div><b>${v} j</b></div>`).join("");
  const gaps=P.reduce((a,p)=>a+p.c.filter(v=>v===0||v===1).length,0);
- $("#k3").textContent=gaps; $("#k4").textContent=u?R.length:37;
+ const K=KPI[u]||KPI[""], tr=(d,unit,suf)=>`${d>=0?"▲":"▼"} ${Math.abs(d)}${unit}${suf}`;
+ $("#k1").textContent=K.c+"%"; $("#e1").textContent=tr(K.dc,"%"," dari tahun lalu"); $("#e1").style.color=K.dc>=0?"var(--ok)":"#A83232";
+ $("#k2").textContent=K.h+" jam"; $("#e2").textContent=tr(K.dh," jam",""); $("#e2").style.color=K.dh>=0?"var(--ok)":"#A83232";
+ $("#k3").textContent=gaps; $("#k4").textContent=R.length;
  const V=VIDS.filter(v=>!u||v.by.endsWith("· "+u));
  vids($("#vidMini"),V.slice(0,2));
  const q=($("#q").value||"").toLowerCase(); vids($("#vids"),V.filter(v=>(v.t+v.by).toLowerCase().includes(q)));
