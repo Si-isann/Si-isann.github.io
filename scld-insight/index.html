@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCLD Insight — Prototipe Konsep</title>
+<meta name="description" content="Prototipe konsep dashboard pembelajaran, peta kompetensi, pengingat sertifikasi, dan Expert Talk. Data dummy.">
+<style>
+:root{--navy:#0B2A5B;--blue:#0077C8;--sky:#3DB5E6;--amber:#F2A900;--ink:#0B1F3A;--muted:#5A6B82;--line:#E2EAF3;--bg:#F4F8FC;--ok:#1E9E6A;--warn:#E0A000;--bad:#D64545}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.notice{background:#FFF4D6;color:#6B4E00;font-size:13px;padding:8px 16px;text-align:center}
+.app{display:flex;min-height:calc(100vh - 34px)}
+aside{width:220px;background:var(--navy);color:#fff;padding:20px 14px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brand .dots{position:relative;width:34px;height:26px}
+.brand .dots i{position:absolute;width:16px;height:16px;border-radius:50%}
+.brand .dots i:nth-child(1){left:0;top:9px;background:var(--blue)}
+.brand .dots i:nth-child(2){left:12px;top:9px;background:var(--sky);opacity:.85}
+.brand .dots i:nth-child(3){left:6px;top:0;background:var(--amber);opacity:.9}
+.brand b{font-size:17px;letter-spacing:.3px}
+.brand small{display:block;font-size:11px;color:#9FC3E8;font-weight:400}
+nav button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#CFE0F3;font:inherit;font-size:14px;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:4px}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button.active{background:var(--blue);color:#fff}
+nav svg{width:18px;height:18px;flex-shrink:0}
+main{flex:1;padding:22px 28px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;color:var(--navy)}
+.top p{margin:2px 0 0;color:var(--muted);font-size:13px}
+select,input{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(11,42,91,.08)}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-size:26px;color:var(--blue);margin-top:4px}
+.kpi.warn b{color:#B07A00}
+.kpi em{font-style:normal;font-size:11px;color:var(--ok)}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(11,42,91,.08);min-width:0}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.card h2 a{font-size:12px;color:var(--blue);font-weight:400;cursor:pointer;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.lv{display:inline-block;min-width:74px;text-align:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.l3{background:#DDF3E9;color:#14744D}.l2{background:#E1EEFA;color:#0A5FA3}.l1{background:#FFF1CC;color:#8A6200}.l0{background:#FBE1E1;color:#A83232}
+.rem{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rem:last-child{border-bottom:0}
+.rem .d{width:52px;text-align:center;border-radius:8px;padding:4px 0;font-weight:700;font-size:13px;flex-shrink:0}
+.rem .d small{display:block;font-size:10px;font-weight:400}
+.d.bad{background:#FBE1E1;color:#A83232}.d.warn{background:#FFF1CC;color:#8A6200}.d.ok{background:#E1EEFA;color:#0A5FA3}
+.rem .who{flex:1;min-width:0}.rem .who b{display:block}.rem .who span{color:var(--muted);font-size:12px}
+.btn{border:0;background:var(--blue);color:#fff;font:inherit;font-size:12px;padding:6px 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.btn.done{background:#DDF3E9;color:#14744D;cursor:default}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:8px;font-size:12px}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.vid{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(11,42,91,.08);cursor:pointer}
+.thumb{height:112px;position:relative;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:12px}
+.thumb::after{content:"";position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230B2A5B'/%3E%3C/svg%3E") center/22px no-repeat}
+.thumb span{position:relative;z-index:1;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:5px}
+.vid .meta{padding:10px 12px}
+.vid .meta b{font-size:13px;display:block;line-height:1.35}
+.vid .meta small{color:var(--muted);font-size:11px}
+.tab{display:none}.tab.active{display:block}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}
+.mini .videos{grid-template-columns:1fr 1fr}
+.mini .thumb{height:78px}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:11px;margin-top:18px}
+@media(max-width:860px){
+ .app{flex-direction:column}aside{width:100%;padding:12px}.brand{margin-bottom:10px}
+ nav{display:flex;overflow-x:auto;gap:4px}nav button{white-space:nowrap;width:auto;margin:0}
+ main{padding:16px}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="notice">⚠️ Prototipe konsep oleh <b>Ikhsan Tri Handoko</b> untuk tugas seleksi magang. Seluruh data adalah <b>data dummy</b>, bukan sistem atau data resmi.</div>
+<div class="app">
+<aside>
+  <div class="brand"><div class="dots"><i></i><i></i><i></i></div><div><b>SCLD Insight</b><small>Learning &amp; Knowledge</small></div></div>
+  <nav>
+    <button class="active" data-tab="ringkasan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>Ringkasan</button>
+    <button data-tab="kompetensi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3zm2 2v4h4V5zm6 0v4h4V5zm6 0v4h2V5zM5 11v4h4v-4zm6 0v4h4v-4zm6 0v4h2v-4zM5 17v2h4v-2zm6 0v2h4v-2zm6 0v2h2v-2z"/></svg>Peta Kompetensi</button>
+    <button data-tab="sertifikasi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg>Pengingat Sertifikasi</button>
+    <button data-tab="expert"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Expert Talk</button>
+  </nav>
+</aside>
+<main>
+  <div class="top">
+    <div><h1 id="title">Ringkasan Pembelajaran</h1><p>Periode: Januari – November 2026 · diperbarui otomatis dari SCLD &amp; LMS</p></div>
+    <select id="unit"><option value="">Semua unit</option></select>
+  </div>
+
+  <section class="tab active" id="ringkasan">
+    <div class="kpis">
+      <div class="kpi"><span>Tingkat penyelesaian kursus</span><b id="k1">86%</b><em>▲ 6% dari tahun lalu</em></div>
+      <div class="kpi"><span>Rata-rata jam belajar / karyawan</span><b id="k2">24 jam</b><em>▲ 3 jam</em></div>
+      <div class="kpi"><span>Gap kompetensi terbuka</span><b id="k3">12</b><em style="color:var(--muted)">perlu pelatihan</em></div>
+      <div class="kpi warn"><span>Sertifikat jatuh tempo ≤ 90 hari</span><b id="k4">37</b><em style="color:#B07A00">perlu perpanjangan</em></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Peta Kompetensi <a data-go="kompetensi">Lihat semua →</a></h2><div class="scroll"><table id="matrixMini"></table></div></div>
+      <div class="card"><h2>Pengingat Sertifikasi <a data-go="sertifikasi">Lihat semua →</a></h2><div id="remMini"></div></div>
+      <div class="card"><h2>Jam pelatihan per unit</h2><div class="bars" id="bars"></div></div>
+      <div class="card mini"><h2>Expert Talk terbaru <a data-go="expert">Lihat semua →</a></h2><div class="videos" id="vidMini"></div></div>
+    </div>
+  </section>
+
+  <section class="tab" id="kompetensi">
+    <div class="card"><h2>Matriks kompetensi vs standar jabatan</h2>
+      <div class="scroll"><table id="matrix"></table></div>
+      <div class="legend"><span class="lv l3">Ahli</span><span class="lv l2">Menengah</span><span class="lv l1">Dasar</span><span class="lv l0">Belum</span><span>— tidak dipersyaratkan untuk jabatan ini</span></div>
+    </div>
+  </section>
+
+  <section class="tab" id="sertifikasi">
+    <div class="card"><h2>Sertifikat yang akan habis masa berlaku</h2><div id="rem"></div></div>
+  </section>
+
+  <section class="tab" id="expert">
+    <div class="top" style="margin-bottom:12px"><input id="q" placeholder="Cari topik Expert Talk…" style="width:280px"></div>
+    <div class="videos" id="vids"></div>
+  </section>
+  <footer>SCLD Insight · prototipe konsep · data dummy untuk demonstrasi</footer>
+</main>
+</div>
+<script>
+const COMP=["Inspeksi Batu Bara","Auditor ISO 9001","K3 Umum","Uji Lab Lingkungan","Analisis Data"];
+const LV=["Belum","Dasar","Menengah","Ahli"];
+const PEOPLE=[
+ {n:"Andi Pratama",u:"Inspeksi",c:[3,null,3,null,1]},
+ {n:"Budi Santoso",u:"Sertifikasi",c:[null,2,2,null,1]},
+ {n:"Citra Lestari",u:"Laboratorium",c:[null,1,0,3,2]},
+ {n:"Dewi Anggraini",u:"Inspeksi",c:[2,null,1,null,0]},
+ {n:"Eko Saputra",u:"Konsultansi",c:[null,3,2,null,2]},
+ {n:"Fajar Nugroho",u:"Laboratorium",c:[null,null,2,2,1]},
+ {n:"Gita Maharani",u:"Sertifikasi",c:[null,3,3,null,2]},
+ {n:"Hendra Wijaya",u:"Inspeksi",c:[1,null,2,null,1]}];
+const REM=[
+ {n:"Budi Santoso",u:"Sertifikasi",s:"Lead Auditor ISO 9001",d:12},
+ {n:"Dewi Anggraini",u:"Inspeksi",s:"Ahli K3 Umum",d:27},
+ {n:"Hendra Wijaya",u:"Inspeksi",s:"Surveyor Batu Bara",d:45},
+ {n:"Fajar Nugroho",u:"Laboratorium",s:"Analis Lab Lingkungan",d:63},
+ {n:"Eko Saputra",u:"Konsultansi",s:"Auditor ISO 14001",d:81},
+ {n:"Andi Pratama",u:"Inspeksi",s:"Pengambilan Contoh Batu Bara",d:88}];
+const HOURS={Inspeksi:32,Laboratorium:28,Sertifikasi:24,Konsultansi:18,Pendukung:14};
+const VIDS=[
+ {t:"Teknik Sampling Batu Bara di Lapangan",by:"Inspektor Senior · Inspeksi",m:"8:12",g:"135deg,#0B2A5B,#0077C8"},
+ {t:"Kesalahan Umum Saat Audit ISO 9001",by:"Lead Auditor · Sertifikasi",m:"6:40",g:"135deg,#0077C8,#3DB5E6"},
+ {t:"Kalibrasi Alat Uji Lingkungan",by:"Analis Senior · Laboratorium",m:"9:05",g:"135deg,#14744D,#3DB5E6"},
+ {t:"Komunikasi Temuan Audit ke Klien",by:"Konsultan Senior · Konsultansi",m:"7:18",g:"135deg,#8A6200,#F2A900"},
+ {t:"Checklist K3 Sebelum Masuk Area Tambang",by:"Ahli K3 · Inspeksi",m:"5:30",g:"135deg,#A83232,#F2A900"},
+ {t:"Membaca Laporan Hasil Uji dengan Cepat",by:"Analis Senior · Laboratorium",m:"6:02",g:"135deg,#0B2A5B,#14744D"}];
+const $=s=>document.querySelector(s);
+const unitSel=$("#unit");
+[...new Set(PEOPLE.map(p=>p.u).concat(Object.keys(HOURS)))].forEach(u=>unitSel.insertAdjacentHTML("beforeend",`<option>${u}</option>`));
+const sent=new Set();
+function cell(v){return v===null?'<td style="color:#B8C4D3">—</td>':`<td><span class="lv l${v}">${LV[v]}</span></td>`}
+function matrix(el,rows,cols){el.innerHTML=`<tr><th>Karyawan</th><th>Unit</th>${cols.map(i=>`<th>${COMP[i]}</th>`).join("")}</tr>`+rows.map(p=>`<tr><td><b>${p.n}</b></td><td>${p.u}</td>${cols.map(i=>cell(p.c[i])).join("")}</tr>`).join("")}
+function rem(el,rows){el.innerHTML=rows.map(r=>{const k=r.d<=30?"bad":r.d<=60?"warn":"ok";const id=r.n+r.s;return`<div class="rem"><div class="d ${k}">${r.d}<small>hari</small></div><div class="who"><b>${r.n}</b><span>${r.s} · ${r.u}</span></div><button class="btn ${sent.has(id)?"done":""}" data-id="${id}">${sent.has(id)?"✓ Terkirim":"Kirim pengingat"}</button></div>`}).join("")||'<p style="color:var(--muted);font-size:13px">Tidak ada sertifikat jatuh tempo.</p>'}
+function vids(el,rows){el.innerHTML=rows.map(v=>`<div class="vid"><div class="thumb" style="background:linear-gradient(${v.g})"><span>${v.m}</span></div><div class="meta"><b>Expert Talk: ${v.t}</b><small>${v.by}</small></div></div>`).join("")}
+function render(){
+ const u=unitSel.value, P=PEOPLE.filter(p=>!u||p.u===u), R=REM.filter(r=>!u||r.u===u);
+ matrix($("#matrixMini"),P.slice(0,5),[0,1,2]); matrix($("#matrix"),P,[0,1,2,3,4]);
+ rem($("#remMini"),R.slice(0,4)); rem($("#rem"),R);
+ $("#bars").innerHTML=Object.entries(HOURS).filter(([k])=>!u||k===u).map(([k,v])=>`<div class="bar"><span>${k}</span><div><i style="width:${v/32*100}%"></i></div><b>${v} j</b></div>`).join("");
+ const gaps=P.reduce((a,p)=>a+p.c.filter(v=>v===0||v===1).length,0);
+ $("#k3").textContent=gaps; $("#k4").textContent=u?R.length:37;
+ vids($("#vidMini"),VIDS.slice(0,2));
+ const q=($("#q").value||"").toLowerCase(); vids($("#vids"),VIDS.filter(v=>(v.t+v.by).toLowerCase().includes(q)));
+}
+const TITLES={ringkasan:"Ringkasan Pembelajaran",kompetensi:"Peta Kompetensi",sertifikasi:"Pengingat Sertifikasi",expert:"Expert Talk"};
+function go(t){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.id===t));$("#title").textContent=TITLES[t]}
+document.addEventListener("click",e=>{const b=e.target.closest("nav button");if(b)go(b.dataset.tab);const a=e.target.closest("[data-go]");if(a)go(a.dataset.go);const s=e.target.closest(".btn[data-id]");if(s&&!sent.has(s.dataset.id)){sent.add(s.dataset.id);render()}});
+unitSel.onchange=render; $("#q").oninput=render; render();
+</script>
+</body>
+</html>
